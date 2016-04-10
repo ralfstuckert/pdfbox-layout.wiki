@@ -1,5 +1,5 @@
 # Content
-* [Home][Home]
+* [[Home|Home]]
 * [Getting Started][Getting-Started]
 * [Vertical Layout][Vertical-Layout]
 * [Column Layout][Column-Layout]
