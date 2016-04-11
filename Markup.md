@@ -39,7 +39,7 @@ If you want to use the asterisk and underscore in markup, you have to escape the
 
 "Escape \* with \\\* and \_ with \\\_ in markup."
 
-... you have to use the following markup (backslashes are doubled, since they have to escaped themselves in java Strings):
+... you have to use the following markup (backslashes are doubled, since they have to be escaped themselves in java Strings):
 
     paragraph.addMarkup(
         "Escape \\* with \\\\\\* and \\_ with \\\\\\_ in markup.\n",
