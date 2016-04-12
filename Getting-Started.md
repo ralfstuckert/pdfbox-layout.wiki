@@ -7,7 +7,7 @@ PDFBox-Layout acts as a layer on top of PDFBox that performs some basic layout o
 The API actually has two parts: the (low-level) text layout API, and the document layout API. 
 
 ## The Text Layout API
-The text layout API is thought for direct usage with the low level PDFBox API. You may organize text into blocks, do word wrapping, and highlight text with markup. For more details on this API see [[Text API|Text-API]].
+The text layout API is thought for direct usage with the low level PDFBox API. You may organize text into blocks, do word wrapping, alignment, and highlight text with markup. For more details on this API see [[Text API|Text-API]].
 
 ## The Document Layout API
 The ingredients of the document layout API are documents, paragraphs and layouts. It is thought to easily create complete PDF documents from scratch, and performs things like word-wrapping, paragraph layout and pagination for you. 

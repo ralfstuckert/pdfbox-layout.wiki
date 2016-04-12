@@ -35,6 +35,8 @@ To make things even more easy, you may specify only the font family instead:
             "Markup supports *bold*, _italic_, and *even _mixed* markup_.\n",
             11, BaseFont.Helvetica);
 
+> The low level [Text API](Text-API) class [TextFlow](../blob/master/src/main/java/rst/pdfbox/layout/text/TextFlow.java) has the same both methods addText() and addMarkup(), so you can do the same markup with that API too.
+
 If you want to use the asterisk and underscore in markup, you have to escape them with `\`. Since backlash has a special meaning as the escape character, you have to escape that too. So in order to write the sentence...
 
 "Escape \* with \\\* and \_ with \\\_ in markup."
