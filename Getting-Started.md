@@ -64,8 +64,6 @@ By default, paragraphs are stacked vertically by the [[vertical layout|Vertical-
     final OutputStream outputStream = new FileOutputStream("aligned.pdf");
     document.save(outputStream);
 
-![alignment example](images/aligned.png)
- 
     
 ### Layout
 The paragraphs in a document are sized and positioned using a layout strategy. By default, paragraphs are stacked vertically by the [[vertical layout|Vertical-Layout]]. An alternative to this is the [[column layout|Column-Layout]], which allows you to arrange the paragraphs in mulitiple columns on a page. 
@@ -87,8 +85,6 @@ But you may also set an absolute position on an element. If this is set, the lay
 
 ### Word Wrapping
 Word wrapping is performed on a text block (see [[Text API|Text-API]]) or a paragraph, if a [maximum width](../blob/master/src/main/java/rst/pdfbox/layout/text/WidthRespecting.java) is defined. The text container will do its best to not exceed the maximum width by word wrapping the text. You may either directly set a maximum width, or let the [layout](#layout) dictate a width due to page boundaries resp. other layout constraints. See the [alignment](#alignment) example for a directly set max width, and the [pagination](#pagination) example for text wrapped by page boundaries.
-
-![wrapping example](images/wrapped.png)
 
 ### Pagination
 As you add more and more paragraphs to the document, the layout automatically creates a new page if the content does not fit completely on the current page. Elements have different strategies how they will  [divide](../blob/master/src/main/java/rst/pdfbox/layout/elements/Dividable.java) on multiple pages. Text is simply split by lines. Images may decide to either split, or - if they fit completely on the next page - to introduce some vertical spacer in order to be drawn on the next page. Anyway, you can always insert a [NEW_PAGE](../blob/master/src/main/java/rst/pdfbox/layout/elements/ControlElement.java) element to trigger a new page.
