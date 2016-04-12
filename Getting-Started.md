@@ -4,6 +4,7 @@ PDFBox-Layout acts as a layer on top of PDFBox that performs some basic layout o
 * text alignment
 * paragraphs 
 * pagination
+
 The API actually has two parts: the (low-level) text layout API, and the document layout API. 
 
 ## The Text Layout API
