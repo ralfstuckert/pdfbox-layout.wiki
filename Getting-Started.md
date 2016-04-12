@@ -16,6 +16,8 @@ The ingredients of the document layout API are documents, paragraphs and layouts
 ### A simple Document
 Let's start with a simple example [HelloDoc.java](../blob/master/examples/HelloDoc.java):
 
+![simple document example](images/hello.png)
+
     Document document = new Document(Constants.A4, 40, 60, 40, 60);
 
     Paragraph paragraph = new Paragraph();
@@ -83,7 +85,10 @@ But you may also set an absolute position on an element. If this is set, the lay
 ### Word Wrapping
 Word wrapping is performed on a text block (see [[Text API|Text-API]]) or a paragraph, if a [maximum width](../blob/master/src/main/java/rst/pdfbox/layout/text/WidthRespecting.java) is defined. The text container will do its best to not exceed the maximum width by word wrapping the text. You may either directly set a maximum width, or let the [layout](#layout) dictate a width due to page boundaries resp. other layout constraints. See the [alignment](#alignment) example for a directly set max width, and the [pagination](#pagination) example for text wrapped by page boundaries.
 
+![wrapping example](images/wrapping.png)
+
 ### Pagination
 As you add more and more paragraphs to the document, the layout automatically creates a new page if the content does not fit completely on the current page. Elements have different strategies how they will  [divide](../blob/master/src/main/java/rst/pdfbox/layout/elements/Dividable.java) on multiple pages. Text is simply split by lines. Images may decide to either split, or - if they fit completely on the next page - to introduce some vertical spacer in order to be drawn on the next page. Anyway, you can always insert a [NEW_PAGE](../blob/master/src/main/java/rst/pdfbox/layout/elements/ControlElement.java) element to trigger a new page.
 
+![pagination example](images/pagination.png)
  
