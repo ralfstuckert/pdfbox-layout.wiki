@@ -49,7 +49,7 @@ If you want to use the asterisk and underscore in markup, you have to escape the
 
 As of version 0.4.0 also color markup is supported:
 
-![column example](images/column.png)
+![markup example](images/markup.png)
 
 Use the markup `{color:#ff0000}` for changing the font color where `#ff0000` is the hex RGB code of the color, so pure red in this case.
 
