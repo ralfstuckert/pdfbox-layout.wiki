@@ -47,4 +47,15 @@ If you want to use the asterisk and underscore in markup, you have to escape the
         "Escape \\* with \\\\\\* and \\_ with \\\\\\_ in markup.\n",
         11, BaseFont.Times);
 
+As of version 0.4.0 also color markup is supported:
+
+![column example](images/column.png)
+
+Use the markup `{color:#ff0000}` for changing the font color where `#ff0000` is the hex RGB code of the color, so pure red in this case.
+
+    paragraph.addMarkup(
+        "And now also {color:#ff0000}c{color:#00ff00}o{color:#0000ff}l{color:#00cccc}o{color:#cc00cc}r{color:#000000}.\n\n",
+        11, BaseFont.Times);
+
+
 Have a look at the complete example in [Markup.java](../blob/master/examples/Markup.java) and the resulting PDF [markup.pdf](../blob/master/examples/markup.pdf).
