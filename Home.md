@@ -1,6 +1,6 @@
 # PDFBox-Layout
 
-![column example](images/column.png)
+![column example](https://raw.githubusercontent.com/wiki/ralfstuckert/pdfbox-layout/images/column.png)
 
 ## What is PDFBox-Layout
 PDFBox-Layout is simple layout API on top of [Apache PDFBox](https://pdfbox.apache.org/). PDFBox-Layout supports both PDFBox 1.8.x and 2.x. The key features are
