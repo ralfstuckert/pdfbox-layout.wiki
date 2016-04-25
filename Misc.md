@@ -19,7 +19,7 @@ The layout API is designed in order to add paragraph after paragraph without hav
     
 See the following example of two columns, one time with empty-space removal turned off:
 
-![leading space example](images/leadingspace.png)
+![leading space example](images/leadingSpace.png)
 
 And now with empty vertical space removed (the default):
 
