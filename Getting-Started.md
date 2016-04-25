@@ -89,3 +89,5 @@ Word wrapping is performed on a text block (see [[Text API|Text-API]]) or a para
 ### Pagination
 As you add more and more paragraphs to the document, the layout automatically creates a new page if the content does not fit completely on the current page. Elements have different strategies how they will  [divide](../blob/master/src/main/java/rst/pdfbox/layout/elements/Dividable.java) on multiple pages. Text is simply split by lines. Images may decide to either split, or - if they fit completely on the next page - to introduce some vertical spacer in order to be drawn on the next page. Anyway, you can always insert a [NEW_PAGE](../blob/master/src/main/java/rst/pdfbox/layout/elements/ControlElement.java) element to trigger a new page.
 
+### Misc
+On the [[Misc|Misc]] page are some more special features which might useful in some situations, just check it out.
