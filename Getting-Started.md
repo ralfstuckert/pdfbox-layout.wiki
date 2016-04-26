@@ -54,6 +54,8 @@ By default, paragraphs are stacked vertically by the [[vertical layout|Vertical-
 ### Layout
 The paragraphs in a document are sized and positioned using a layout strategy. By default, paragraphs are stacked vertically by the [[vertical layout|Vertical-Layout]]. An alternative to this is the [[column layout|Column-Layout]], which allows you to arrange the paragraphs in mulitiple columns on a page. 
 
+![column example](images/column.png)
+
 But you may also set an absolute position on an element. If this is set, the layout will ignore this element, and render it directly at the given position. In the [Letter.java](../blob/master/examples/Letter.java) example this is used to position a footer, you can see the result in [letter.pdf](../blob/master/examples/letter.pdf).
 
     float hMargin = 40;
