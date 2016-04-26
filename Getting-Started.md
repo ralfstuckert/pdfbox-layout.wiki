@@ -71,6 +71,8 @@ But you may also set an absolute position on an element. If this is set, the lay
     paragraph.setAbsolutePosition(new Position(hMargin, vMargin));
     document.add(paragraph);
 
+When you read the code you will notice the`addMarkup()` method, which allows simple highlighting with bold, italic and color. See the [[Markup|Markup]]) page for more information on that.
+
 ### Word Wrapping
 Word wrapping is performed on a text block (see [[Text API|Text-API]]) or a paragraph, if a [maximum width](../blob/master/src/main/java/rst/pdfbox/layout/text/WidthRespecting.java) is defined. The text container will do its best to not exceed the maximum width by word wrapping the text. You may either directly set a maximum width, or let the [layout](#layout) dictate a width due to page boundaries resp. other layout constraints. See the [alignment](#alignment) example for a directly set max width, and the [pagination](#pagination) example for text wrapped by page boundaries.
 
