@@ -105,7 +105,7 @@ Ordered lists are quite helpful to structure and reference text. You already hav
 
 Enumerators ease the task of generating ordered lists programmatically (and the markup API could not live without 'em ;-). Currently the following enumerators are supported:
 
- - ArabianEnumerator (1, 2, 3, 4...)
+ - ArabicEnumerator (1, 2, 3, 4...)
  - RomanEnumerator (I, II, III, IV...)
  - LowerCaseRomanEnumerator (i, ii, iii, iv...)
  - AlphabeticEnumerator (A, B, C, D...)

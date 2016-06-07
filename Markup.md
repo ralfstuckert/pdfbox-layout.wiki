@@ -82,9 +82,9 @@ You can customize the indent size and the bullet character (after all, this is t
 
         + "-#This is a list item\n"
         + "-#Another list item\n"
-Again, you can customize the indent size and also the enumeration type. The default type is arabian numbers, but let's use the roman enumerator: `-#{I:6em}. The following enumerator types are built in:
+Again, you can customize the indent size and also the enumeration type. The default type is arabic numbers, but let's use the roman enumerator: `-#{I:6em}. The following enumerator types are built in:
 
- - **1** arabian
+ - **1** arabic
  - **I** roman, upper case
  - **i** roman, lower case
  - **A** alphabetic, upper case
