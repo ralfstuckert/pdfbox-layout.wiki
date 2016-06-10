@@ -1,41 +1,41 @@
-# Indention and List
-This new API allows you to indent parts of a paragraph. An indention may have a label which may be used to build e.g. lists. All this can be done with markup also, see the [Markup](Markup) wiki page for more information on this.
+# Indentation and List
+This new API allows you to indent parts of a paragraph. An indentation may have a label which may be used to build e.g. lists. All this can be done with markup also, see the [Markup](Markup) wiki page for more information on this.
 
-## Simple Indention
-Let's start with a simple indention described in [Indention.java](../blob/master/examples/Indention.java): 
+## Simple Indentation
+Let's start with a simple indentation described in [Indentation.java](../blob/master/examples/Indentation.java): 
 
     Document document = new Document(Constants.A4, 40, 60, 40, 60);
     Paragraph paragraph = new Paragraph();
     paragraph.addMarkup(
-        "This is an example for the new indent feature. Let's do some empty space indention:\n",
+        "This is an example for the new indent feature. Let's do some empty space indentation:\n",
             11, BaseFont.Times);
     paragraph.add(new Indent(50, SpaceUnit.pt));
     paragraph.addMarkup("Here we go indented.\n", 11, BaseFont.Times);
     paragraph.addMarkup(
-        "The Indention holds for the rest of the paragraph, or... \n",
+        "The Indentation holds for the rest of the paragraph, or... \n",
         11, BaseFont.Times);
     paragraph.add(new Indent(70, SpaceUnit.pt));
     paragraph.addMarkup("any new indent comes.\n", 11, BaseFont.Times);
     document.add(paragraph);
 
-You can see the result of this in [indention.pdf](../blob/master/examples/indention.pdf):
+You can see the result of this in [indentation.pdf](../blob/master/examples/indentation.pdf):
 
-![indention example](images/indention.png)
+![indentation example](images/indentation.png)
 
-## Indention with Label
-As already said, an indention may have a label. It was intended to be used to create lists, but it's not restricted to that. Let's try another example from [Indention.java](../blob/master/examples/Indention.java):
+## Indentation with Label
+As already said, an indentation may have a label. It was intended to be used to create lists, but it's not restricted to that. Let's try another example from [Indentation.java](../blob/master/examples/Indentation.java):
 
     paragraph = new Paragraph();
     paragraph
         .addMarkup(
-            "New paragraph, now indention is gone. But we can indent with a label also:\n",
+            "New paragraph, now indentation is gone. But we can indent with a label also:\n",
             11, BaseFont.Times);
     paragraph.add(new Indent("This is some label", 100, SpaceUnit.pt, 11,
         PDType1Font.TIMES_BOLD));
     paragraph.addMarkup("Here we go indented.\n", 11, BaseFont.Times);
     paragraph
         .addMarkup(
-            "And again, the Indention holds for the rest of the paragraph, or any new indent comes.\nLabels can be aligned:\n",
+            "And again, the Indentation holds for the rest of the paragraph, or any new indent comes.\nLabels can be aligned:\n",
             11, BaseFont.Times);
     paragraph.add(new Indent("Left", 100, SpaceUnit.pt, 11,
         PDType1Font.TIMES_BOLD, Alignment.Left));
@@ -51,10 +51,10 @@ As already said, an indention may have a label. It was intended to be used to cr
         BaseFont.Times);
     document.add(paragraph);
 
-![indention with label](images/indentionWithLabel.png)
+![indentation with label](images/indentationWithLabel.png)
 
 ## Lists
-After all, indentions where introduced in order to support list, so let's build one. It's nothing but indention with a label, where the label is a bullet character:
+After all, indentations where introduced in order to support list, so let's build one. It's nothing but indentation with a label, where the label is a bullet character:
 
     paragraph = new Paragraph();
     paragraph.addMarkup(
