@@ -10,7 +10,7 @@ When the end of a page is reached, the column layout simply 'paginates' to the n
 ## New Column
 Where `ControlElement.NEWPAGE` triggers a new page, `ColumnLayout.NEWCOLUMN`triggers a new column. This is used in the [LineSpacing.java](../blob/master/examples/LineSpacing.java) example ([linespacing.pdf](../blob/master/examples/linespacing.pdf)) to explicitly switch to the next column:
 
-    Document document = new Document(Constants.A4);
+    Document document = new Document();
     document.add(new ColumnLayout(2, 5));
 
     Paragraph left = new Paragraph();

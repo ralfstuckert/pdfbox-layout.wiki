@@ -18,7 +18,7 @@ Let's start with a simple example [HelloDoc.java](../blob/master/examples/HelloD
 
 ![simple document example](images/hello.png)
 
-    Document document = new Document(Constants.A4, 40, 60, 40, 60);
+    Document document = new Document(40, 50, 40, 60);
 
     Paragraph paragraph = new Paragraph();
     paragraph.addText("Hello Document", 20, PDType1Font.HELVETICA);
@@ -34,7 +34,7 @@ By default, paragraphs are stacked vertically by the [[vertical layout|Vertical-
 
 ![aligned example](images/aligned.png)
 
-    Document document = new Document(Constants.A4, 40, 60, 40, 60);
+    Document document = new Document(40, 60, 40, 60);
     Paragraph paragraph = new Paragraph();
     paragraph.addText("This is some left aligned text", 11,
         PDType1Font.HELVETICA);
@@ -60,8 +60,7 @@ But you may also set an absolute position on an element. If this is set, the lay
 
     float hMargin = 40;
     float vMargin = 50;
-    Document document = new Document(Constants.A4, hMargin, hMargin,
-        vMargin, vMargin);
+    Document document = new Document(hMargin, hMargin, vMargin, vMargin);
     ...
 
     paragraph = new Paragraph();
@@ -80,6 +79,9 @@ Word wrapping is performed on a text block (see [[Text API|Text-API]]) or a para
 
 ### Pagination
 As you add more and more paragraphs to the document, the layout automatically creates a new page if the content does not fit completely on the current page. Elements have different strategies how they will  [divide](../blob/master/src/main/java/rst/pdfbox/layout/elements/Dividable.java) on multiple pages. Text is simply split by lines. Images may decide to either split, or - if they fit completely on the next page - to introduce some vertical spacer in order to be drawn on the next page. Anyway, you can always insert a [NEW_PAGE](../blob/master/src/main/java/rst/pdfbox/layout/elements/ControlElement.java) element to trigger a new page.
+
+### Page Format
+By default a document is created with format A4 in portrait and zero margins. You may specify any desired format by passing a `PageFormat` to the document. You can also change the page format on every page. See [[Page Format|PageFormat]] for more information on that.
 
 ### Misc
 On the [[Misc|Misc]] page are some more special features which might useful in some situations, just check it out.

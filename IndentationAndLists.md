@@ -4,7 +4,7 @@ This new API allows you to indent parts of a paragraph. An indentation may have 
 ## Simple Indentation
 Let's start with a simple indentation described in [Indentation.java](../blob/master/examples/Indentation.java): 
 
-    Document document = new Document(Constants.A4, 40, 60, 40, 60);
+    Document document = new Document(40, 60, 40, 60);
     Paragraph paragraph = new Paragraph();
     paragraph.addMarkup(
         "This is an example for the new indent feature. Let's do some empty space indentation:\n",
