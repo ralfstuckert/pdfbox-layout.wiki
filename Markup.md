@@ -92,3 +92,30 @@ Again, you can customize the indent size and also the enumeration type. The defa
 
 But you may also write your own enumerator and use it in markup, see class `EnumeratorFactory` for more details on that.
 
+## Hyperlinks
+Hyperlinks are described in detail in [Hyperlinks](Hyperlinks). This section describes how to deal with hyperlinks in markup. You will find all examples in [Links.java](../blob/master/examples/Links.java). Let's start with an external link to `http://www.pdfbox.org`:
+
+    paragraph.addMarkup(
+       "This is a link to {link[http://www.pdfbox.org]}PDFBox{link}",
+       11, BaseFont.Helvetica);
+       
+By default the link is rendered with an underline. You can alter this style, currently only `ul` (underline) and `none` is supported. As always, you can use other markup additionally, e.g. to get a hyperlink that is colored without an underline, you can write
+
+    "Now the same link with color instead of underline {color:#ff5000}{link:none[https://github.com/ralfstuckert/pdfbox-layout]}PDFBox-Layout{link}{color:#000000}"
+    
+Here are some examples from the [Links.java](../blob/master/examples/Links.java):
+
+![links.pdf](images/links.png)
+
+You can also create links into the document itself. You just need to set up a named anchor, and use this' anchors name in the link:
+
+    paragraph0.addMarkup(
+       "And here comes a link to an internal anchor name {color:#ff5000}{link[#hello]}hello{link}{color:#000000}.\n\n", 
+       11, BaseFont.Times);
+
+    ...
+    paragraph4.addMarkup(
+       "\n\n{anchor:hello}Here{anchor} comes the internal anchor named *hello*\n\n", 
+       15, BaseFont.Courier);
+       
+So we define an anchor `{anchor:hello}Here{anchor}` somewhere in the document with the logical name `hello`. This anchor name is used in the link prefixed with a hash to indicate an internal link `{link[#hello]}hello{link}`.

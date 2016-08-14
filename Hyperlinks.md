@@ -101,7 +101,7 @@ So now we can do external URLs, what about links into the document itself? Let's
        "\n\n{anchor:hello}Here{anchor} comes the internal anchor named *hello*\n\n", 
        15, BaseFont.Courier);
 
-So we define an anchor `{anchor:hello}Here{anchor}` somewhere in the document with the logical name `hello`. This anchor name is used in the link prefixed with a hash to indicate an internal link `{link[#hello]}hello{link}`. See the example PDF ([links.pdf](../raw/master/examples/links.pdf)) for the results.
+So we define an anchor `{anchor:hello}Here{anchor}` somewhere in the document with the logical name `hello`. This anchor name is used in the link prefixed with a hash to indicate an internal link `{link[#hello]}hello{link}`. See the example PDF ([links.pdf](../raw/master/examples/links.pdf)) for the results. See more details and options in the [Markup](Markup) page.
 
 ![links.pdf](images/links.png)
 
