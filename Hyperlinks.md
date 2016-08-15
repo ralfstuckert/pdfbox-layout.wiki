@@ -1,58 +1,7 @@
 # Hyperlinks
 Hyperlinks are quite useful in PDF documents. Whether you are linking the entries of a TOC to the corresponding chapter, or a piece of information to a corresponding URL in wikipedia. Linking text enriches the content, and makes it more usable. 
 
-PDF (and PDFBox) supports hyperlinks, but the PDF standard has no notion of marked up text, but the more general and abstract idea of annotated areas: You can describe some area in the document by coordinates, and add some metadata telling the PDF reader what to do with that area. That's quite powerful. You can do highlighting and all kinds of actions with that, and totally independant of the content, just by describing an area. So if you want to establish a link, you have to create an annotation which references an area in the document (means: you need to know the coordinates of the text you want to use as the link), add some decoration, and finally set up an action that opens that URL. So, to get the following result
-
-![simple link example](images/onelink.png)
-
-you have to do that:
-
-    PDDocument document = new PDDocument();
-
-    PDPage page = new PDPage();
-    document.addPage(page);
-    float upperRightX = page.getMediaBox().getUpperRightX();
-    float upperRightY = page.getMediaBox().getUpperRightY();
-
-    PDFont font = PDType1Font.HELVETICA;
-    PDPageContentStream contentStream = 
-    new PDPageContentStream(document, page);
-    contentStream.beginText();
-    contentStream.setFont(font, 18);
-    contentStream.moveTextPositionByAmount( 0, upperRightY-20);
-    contentStream.drawString("This is a link to PDFBox");
-    contentStream.endText();
-    contentStream.close();
-    
-    // create a link annotation
-    PDAnnotationLink txtLink = new PDAnnotationLink();
-    
-    // add an underline
-    PDBorderStyleDictionary underline = new PDBorderStyleDictionary();
-                     underline.setStyle(PDBorderStyleDictionary.STYLE_UNDERLINE);
-    txtLink.setBorderStyle(underline);
-    
-    // set up the markup area
-    float offset = (font.getStringWidth("This is a link to ") / 1000) * 18;
-    float textWidth = (font.getStringWidth("PDFBox") / 1000) * 18;
-    PDRectangle position = new PDRectangle();
-    position.setLowerLeftX(offset);
-    position.setLowerLeftY(upperRightY - 24f);
-    position.setUpperRightX(offset + textWidth);
-    position.setUpperRightY(upperRightY -4);
-    txtLink.setRectangle(position);
-    
-    // add an action
-    PDActionURI action = new PDActionURI();
-    action.setURI("http://www.pdfbox.org");
-    txtLink.setAction(action);
-    
-    // and that's all ;-)
-    page.getAnnotations().add(txtLink);
-
-    document.save("test.pdf");
-        
-Ouch, that hurts. Well, you can do real fancy stuff with that, like highlight things, adding tooltips and a lot more. But in case you just wanna add a hyperlink, PDFBox-Layout is your friend:
+PDF (and PDFBox) supports hyperlinks, but the PDF standard has no notion of marked up text, but the more general and abstract idea of annotated areas: You can describe some area in the document by coordinates, and add some metadata telling the PDF reader what to do with that area. That's quite powerful. You can do highlighting and all kinds of actions with that, and totally independant of the content, just by describing an area. So if you want to establish a link, you have to create an annotation which references an area in the document (means: you need to know the coordinates of the text you want to use as the link), add some decoration, and finally set up an action that opens that URL... this ain't no fun :-( PDFBox-Layout eases this burden for you:
 
     Document document = new Document();
 
@@ -62,10 +11,12 @@ Ouch, that hurts. Well, you can do real fancy stuff with that, like highlight th
      
     // create a hyperlink annotation
     HyperlinkAnnotation hyperlink = 
-       new HyperlinkAnnotation("http://www.pdfbox.org", LinkStyle.ul);
+       new HyperlinkAnnotation("https://github.com/ralfstuckert/pdfbox-layout", 
+                               LinkStyle.ul);
+                               
     // create styled text annotated with the hyperlink
     AnnotatedStyledText styledText = 
-       new AnnotatedStyledText("PDFBox", 18f,
+       new AnnotatedStyledText("PDFBox-Layout", 18f,
        PDType1Font.HELVETICA, Color.black,
        Collections.singleton(hyperlink));
     paragraph.add(styledText);
@@ -75,13 +26,13 @@ Ouch, that hurts. Well, you can do real fancy stuff with that, like highlight th
     final OutputStream outputStream = new FileOutputStream("link.pdf");
     document.save(outputStream);
 
-This performs exactly the same things. But you just say what you want: add a hyperlink to the given text. And all this odd area marking boilerplate code is handled by PDFBox-Layout. And as always, things are a lot easier using markup:
+You just say what you want: add a hyperlink to the given text. And all this odd area marking boilerplate code is handled by PDFBox-Layout. And as always, things are a lot easier using markup:
 
     Document document = new Document();
 
     Paragraph paragraph = new Paragraph();
     paragraph.addMarkup(
-       "This is a link to {link[http://www.pdfbox.org]}PDFBox{link}", 
+       "This is a link to {link[https://github.com/ralfstuckert/pdfbox-layout]}PDFBox-Layout{link}", 
        18f, BaseFont.Helvetica);
     document.add(paragraph);
 
