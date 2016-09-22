@@ -35,3 +35,5 @@ The `PageFormat` is an element, that you can add to the document. This new page 
 
 The example creates a page A4 portrait, followed by A5 landscape, A4 portrait and A5 landscape again. You just have a look at the [landscape.pdf](../blob/master/examples/landscape.pdf) to see the results.
 
+## Page Rotation
+You may also rotate both page and content using `rotation()`. See [Rotation.java](../blob/master/examples/Rotation.java) resp. [rotation.pdf](../blob/master/examples/rotation.pdf).
