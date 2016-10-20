@@ -59,7 +59,7 @@ Another shape is the `RoundRect`, which is rectangle with potentially rounded co
 
 ![round rect](images/roundRectFrame.png)
 
-But you are not restricted to the given shapes, just create your own ones. Either by implementing the interface `Shape`, or - even easier - extends `AbstractShape`, where you just have to implement the path of the shape.
+But you are not restricted to the given shapes, just create your own ones. Either by implementing the interface `Shape`, or - even easier - extend `AbstractShape`, where you just have to implement the path of the shape.
 
 You may use shapes also in the low-level API simply by calling the `draw()` resp. `fill()` method of shape.
 
