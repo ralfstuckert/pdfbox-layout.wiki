@@ -61,6 +61,13 @@ Another shape is the `RoundRect`, which is rectangle with potentially rounded co
 
 But you are not restricted to the given shapes, just create your own ones. Either by implementing the interface `Shape`, or - even easier - extends `AbstractShape`, where you just have to implement the path of the shape.
 
+You may use shapes also in the low-level API simply by calling the `draw()` resp. `fill()` method of shape.
+
+	Shape shape = new RoundRect(20);
+	shape.draw(document, contentStream, new Position(x, y), 
+	           width, height, Color.blue, new Stroke(), null);
+
+
 ## Misc
 The Frame also supports pagination by simply creating a new frame, if the content does not fit on the current page:
 
