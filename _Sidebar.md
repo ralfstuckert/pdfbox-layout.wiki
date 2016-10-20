@@ -7,5 +7,6 @@
 * [[Hyperlinks|Hyperlinks]]
 * [[Page Format|PageFormat]]
 * [[Markup|Markup]]
+* [[Frames|Frames]]
 * [[RenderListener|RenderListener]]
 * [[Text API|Text-API]]
