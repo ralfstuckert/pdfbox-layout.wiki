@@ -70,7 +70,7 @@ You may use shapes also in the low-level API simply by calling the `draw()` resp
 	shape.draw(document, contentStream, new Position(x, y), 
 	           width, height, Color.blue, new Stroke(), null);
 
-See the example in [LowLevelText.java](../blob/master/examples/LowLevelText.java) resp. the result in ([lowLevelText.pdf](../raw/master/examples/lowLevelText.pdf)).
+See the example in [LowLevelText.java](../blob/master/examples/LowLevelText.java) resp. the result in ([lowLevelText.pdf](../blob/master/examples/lowLevelText.pdf)).
 
 ## Misc
 The Frame also supports pagination by simply creating a new frame, if the content does not fit on the current page:
