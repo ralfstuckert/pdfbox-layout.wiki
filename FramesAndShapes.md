@@ -62,8 +62,13 @@ Another shape is the `RoundRect`, which is rectangle with potentially rounded co
 
 ![round rect](images/roundRectFrame.png)
 
-But you are not restricted to the given shapes, just create your own ones. Either by implementing the interface `Shape`, or - even easier - extend `AbstractShape`, where you just have to implement the path of the shape.
+The Frame also supports pagination by simply creating a new frame, if the content does not fit on the current page:
 
+![frame pagination](images/framePaginate.png)
+
+And you are not restricted to the given shapes, just create your own ones. Either by implementing the interface `Shape`, or - even easier - extend `AbstractShape`, where you just have to implement the path of the shape.
+
+#Using Shapes with the Low Level API
 You may use shapes also in the low-level API simply by calling the `draw()` resp. `fill()` method of shape.
 
 	Shape shape = new RoundRect(20);
@@ -71,11 +76,6 @@ You may use shapes also in the low-level API simply by calling the `draw()` resp
 	           width, height, Color.blue, new Stroke(), null);
 
 See the example in [LowLevelText.java](../blob/master/examples/LowLevelText.java) resp. the result in ([lowleveltext.pdf](../raw/master/examples/lowleveltext.pdf)).
-
-## Misc
-The Frame also supports pagination by simply creating a new frame, if the content does not fit on the current page:
-
-![frame pagination](images/framePaginate.png)
 
 
 
