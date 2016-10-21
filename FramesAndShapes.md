@@ -24,6 +24,9 @@ So what did we do here? We create a Frame containing the paragraph, set a rectan
 
 ![simple box](images/simpleBoxPink.png)
 
+You will find this and the following examples in [Frames.java](../blob/master/examples/Frames.java) resp. the result in ([frames.pdf](../raw/master/examples/frames.pdf)).
+
+
 ## Box Model
 As already said, you can add margin, a border and padding. This is comparable to the CSS box model:
 
@@ -67,6 +70,7 @@ You may use shapes also in the low-level API simply by calling the `draw()` resp
 	shape.draw(document, contentStream, new Position(x, y), 
 	           width, height, Color.blue, new Stroke(), null);
 
+See the example in [LowLevelText.java](../blob/master/examples/LowLevelText.java) resp. the result in ([lowLevelText.pdf](../raw/master/examples/lowLevelText.pdf)).
 
 ## Misc
 The Frame also supports pagination by simply creating a new frame, if the content does not fit on the current page:
