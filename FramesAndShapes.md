@@ -75,7 +75,7 @@ You may use shapes also in the low-level API simply by calling the `draw()` resp
 	shape.draw(document, contentStream, new Position(x, y), 
 	           width, height, Color.blue, new Stroke(), null);
 
-See the example in [LowLevelText.java](../blob/master/examples/LowLevelText.java) resp. the result in ([lowleveltext.pdf](../raw/master/examples/lowleveltext.pdf)).
+See the example in [LowLevelText.java](../blob/master/examples/LowLevelText.java) resp. the result in [lowleveltext.pdf](../raw/master/examples/lowleveltext.pdf).
 
 
 
