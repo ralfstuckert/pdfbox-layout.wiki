@@ -43,18 +43,18 @@ Now let's constrain the width to 200:
 ![black-box](images/blackBox.png)
 
 ## Shapes
-If you want to give the frame a border or/and background, you need to specify a shape. You already saw the simplest shape, the rect. But there are more shapes to use, e.g. the elipsis:
+If you want to give the frame a border or/and background, you need to specify a shape. You already saw the simplest shape, the rect. But there are more shapes to use, e.g. the ellipse:
 
 	paragraph = new Paragraph();
 	paragraph.addMarkup("{color:#aa00aa}*Ain't no rectangle*", 22, BaseFont.Helvetica);
 	paragraph.setAlignment(Alignment.Center);
 	frame = new Frame(paragraph, 300f, 100f);
-	frame.setShape(new Elipsis());
+	frame.setShape(new Ellipse());
 	frame.setBorder(Color.green, new Stroke(2));
 	frame.setBackgroundColor(Color.pink);
 	frame.setPadding(50, 0, 35, 0);
 
-![elipsis](images/elipsis.png)
+![ellipse](images/ellipse.png)
 
 Another shape is the `RoundRect`, which is rectangle with potentially rounded corners:
 
