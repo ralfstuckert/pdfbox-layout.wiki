@@ -5,7 +5,7 @@ In versions before 0.8.5, word wrapping has been stupid simple by splitting the 
 
 Since 0.8.5 a new strategy has been implemented: If a word is to long to fit into a full line, it will be hard cut into pieces:
 
-![long word breaking](images/longWordBreak.png)
+![long word breaking](images/longWordBreakHard.png)
 
 Also, a lot of people wanted to break words at certain characters if necessary (and not only at blanks). Let's see the following example text:
 
