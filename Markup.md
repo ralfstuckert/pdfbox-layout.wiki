@@ -54,9 +54,12 @@ As of version 0.4.0 also color markup is supported:
 Use the markup `{color:#ff0000}` for changing the font color where `#ff0000` is the hex RGB code of the color, so pure red in this case.
 
     paragraph.addMarkup(
-        "And now also {color:#ff0000}c{color:#00ff00}o{color:#0000ff}l{color:#00cccc}o{color:#cc00cc}r{color:#000000}.\n\n",
+        "And now also {color:#ff0000}c{color:#00ff00}o{color:#0000ff}l{color:#00cccc}o{color:#cc00cc}r{color:#000000}",
         11, BaseFont.Times);
 
+Now also underline is supported by using the markup `__`:
+
+    paragraph.addMarkup(" and __underline__.\n\n", 11, BaseFont.Times);
 
 Have a look at the complete example in [Markup.java](../blob/master/examples/Markup.java) and the resulting PDF [markup.pdf](../blob/master/examples/markup.pdf).
 
