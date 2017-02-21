@@ -98,7 +98,7 @@ _Hmmm, how do I use this highlight annotation after all?_ Let's have a look at t
       paragraph.addText("Hello there, here is ", 10, PDType1Font.HELVETICA);
       
       // now add some annotated text using our custom highlight annotation
-      HighlightAnnotation annotation = new HighlightAnnotation(Color.red);
+      HighlightAnnotation annotation = new HighlightAnnotation(Color.green);
       AnnotatedStyledText highlightedText = new AnnotatedStyledText(
           "highlighted text", 10, PDType1Font.HELVETICA, Color.black,
           Collections.singleton(annotation));
