@@ -32,7 +32,7 @@ When an annotation is detected, all registered annotation processors get the cha
         float height) throws IOException {
         ...
 
-We get passed an annotated object, which - as you might have already guessed - annotations, a drawing context and some positioning data. So we have to inspect the annotated object for our `HighlightAnnotation` and process it:
+We get passed an annotated object, which has - as you might have already guessed - annotations, a drawing context and some positioning data. So we have to inspect the annotated object for our `HighlightAnnotation` and process it:
 
         Iterable<HighlightAnnotation> HighlightAnnotations = drawnObject
             .getAnnotationsOfType(HighlightAnnotation.class);
@@ -120,7 +120,7 @@ Ok, let's run it, and...tada:
 ![custom annotations example](images/customannotations.png)
 
 ## Markup for Custom Annotations
-Being able to extend the library is quite nice, but programmatically assembling paragraphs of annotated text fragments is not my favorite: I like using markup. I would prefer using my own markup for my custom annotations, and you can do that. Let's say we want use some markup like `"Hello there, here is {hl:#ffff00}highlighted text{hl}."`, where `{hl` starts the highlighting and the `#ffff00` after the colon is the color to use. To implement that, you have to provide two building blocks: an `AnnotationControlCharacter` that represents the parsed markup in an intermediate step, and an `AnnotationControlCharacterFactory` that parses the markup and creates the corresponding control character. Let's start with the control character:
+Being able to extend the library is quite nice, but programmatically assembling paragraphs of annotated text fragments is not my favorite: I like using markup. I would prefer using my own markup for my custom annotations... and you can do that. Let's say we want use some markup like `"Hello there, here is {hl:#ffff00}highlighted text{hl}."`, where `{hl` starts the highlighting and the `#ffff00` after the colon is the color to use. To implement that, you have to provide two building blocks: an `AnnotationControlCharacter` that represents the parsed markup in an intermediate step, and an `AnnotationControlCharacterFactory` that parses the markup and creates the corresponding control character. Let's start with the control character:
 
     public static class HighlightControlCharacter extends
         AnnotationControlCharacter<HighlightAnnotation> {
