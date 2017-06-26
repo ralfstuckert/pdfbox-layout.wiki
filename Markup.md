@@ -47,9 +47,11 @@ If you want to use the asterisk and underscore in markup, you have to escape the
         "Escape \\* with \\\\\\* and \\_ with \\\\\\_ in markup.\n",
         11, BaseFont.Times);
 
+![markup example](images/markup.png)
+
 As of version 0.4.0 also color markup is supported:
 
-![markup example](images/markup.png)
+![markup example](images/markup-color.png)
 
 Use the markup `{color:#ff0000}` for changing the font color where `#ff0000` is the hex RGB code of the color, so pure red in this case.
 
@@ -57,9 +59,21 @@ Use the markup `{color:#ff0000}` for changing the font color where `#ff0000` is 
         "And now also {color:#ff0000}c{color:#00ff00}o{color:#0000ff}l{color:#00cccc}o{color:#cc00cc}r{color:#000000}",
         11, BaseFont.Times);
 
-Now also underline is supported by using the markup `__`:
+With the markup `{_}` you may create subscript, and superscript with `{^}`:
 
-    paragraph.addMarkup(" and __underline__.\n\n", 11, BaseFont.Times);
+	paragraph.addMarkup(" , {_}subscript{_} and {^}superscript{^}.\n\n",
+		11, BaseFont.Times);
+
+Underline is supported by using the markup `__`. You can alter the position, which is a scale factor multiplied with the font size and used as an offset to the baseline, the default is `-0.15`. An optional thickness scale factor is multiplied with the default:
+
+![markup example](images/markup-underline.png)
+
+	paragraph
+		.addMarkup(
+			"You can alternate the position and thickness of an __underline__, "
+				+ "so you may also use this to __{0.25:}strike through__ or blacken __{0.25:20}things__ out\n\n",
+			11, BaseFont.Times);
+
 
 Have a look at the complete example in [Markup.java](../blob/master/examples/Markup.java) and the resulting PDF [markup.pdf](../blob/master/examples/markup.pdf).
 
